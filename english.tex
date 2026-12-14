@@ -1,0 +1,34 @@
+\begin{abstract}
+We turn a weighted degree bound on a finite family of sets into a sparse list of forbidden binary patterns. Avoiding the patterns forces each colour to occupy at least a quarter of each set. The construction uses a binomial estimate with a fixed tilt.
+\end{abstract}
+\section{A local constraint}
+Let $\mathcal U$ be a finite family of nonempty finite subsets of $\mathbb N_0$. A pattern $(U,W)$ specifies a subset $W\subseteq U$. A colouring $C$ avoids this pattern if $C\cap U\ne W$.
+
+\begin{theorem}
+Suppose that for every $v$,
+\[
+ \sum_{U\in\mathcal U:\,v\in U}2(17/18)^{|U|}\le 1/32.
+\]
+There is a finite pattern family $\mathcal E$ on these rows such that, for $\varepsilon=1/16$,
+\[
+ \sum_{(U,W)\in\mathcal E:\,v\in U}
+ \bigl((1+\varepsilon)/2\bigr)^{|U|}\le\varepsilon/2 .
+\]
+Any finite $C$ avoiding $\mathcal E$ satisfies
+$|U|/4\le |C\cap U|\le 3|U|/4$ for every $U\in\mathcal U$.
+\end{theorem}
+\section{Counting unbalanced restrictions}
+\begin{proof}
+For each row of size $n$ forbid all $W$ for which $|W|<n/4$ or $|U\setminus W|<n/4$. The desired balance follows immediately. Complementation interchanges the two tails, so it suffices to count the lower one. For $k<n/4$ the factor $3^{n/4-k}$ is at least one. Thus
+\[
+ \sum_{k<n/4}\binom nk\le
+ 3^{n/4}\sum_{k=0}^n \binom nk 3^{-k}
+ =\bigl(3^{1/4}\cdot 4/3\bigr)^n .
+\]
+Each pattern has weight $(17/32)^n$. The contribution of this row at any of its vertices is at most
+\[
+ 2\bigl(3^{1/4}\cdot17/24\bigr)^n\le 2(17/18)^n,
+\]
+since $3<(4/3)^4$. Summing over the rows containing $v$ gives $1/32=\varepsilon/2$. Nonempty rows give nonempty supports.
+\end{proof}
+\noindent\textit{Scope.} This lemma constructs the constraints. Existence of a colouring avoiding them is a separate question. The Lean statement is \texttt{main\_result} in \texttt{Proof.lean}.

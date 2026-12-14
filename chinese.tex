@@ -1,0 +1,33 @@
+\begin{abstract}
+给定一个有限集族的加权度上界，我们构造一组稀疏的二元禁形。只要避开这些禁形，每个集合中两种颜色的占比就都至少为四分之一。证明只需对二项式系数的尾和作一次加权估计。
+\end{abstract}
+\section{局部约束}
+设 $\mathcal U$ 是由 $\mathbb N_0$ 的非空有限子集组成的有限族，称其中每个集合为一行。一个模式 $(U,W)$ 在行 $U$ 上指定子集 $W\subseteq U$。若 $C\cap U\ne W$，则称着色 $C$ 避开这个模式。
+\begin{theorem}
+假设每个 $v$ 都满足
+\[
+ \sum_{U\in\mathcal U:\,v\in U}2(17/18)^{|U|}\le 1/32.
+\]
+则可在这些行上构造有限禁形族 $\mathcal E$，使得当 $\varepsilon=1/16$ 时，
+\[
+ \sum_{(U,W)\in\mathcal E:\,v\in U}
+ \bigl((1+\varepsilon)/2\bigr)^{|U|}\le\varepsilon/2 .
+\]
+每个避开 $\mathcal E$ 的有限集 $C$ 都对所有 $U\in\mathcal U$ 满足
+$|U|/4\le |C\cap U|\le 3|U|/4$。
+\end{theorem}
+\section{不平衡模式的计数}
+\begin{proof}
+对大小为 $n$ 的行，禁止所有满足 $|W|<n/4$ 或 $|U\setminus W|<n/4$ 的模式。这立刻给出所需的平衡条件。取补集交换两个尾部，所以只需估计较小一侧。当 $k<n/4$ 时，因子 $3^{n/4-k}$ 至少为一。因此
+\[
+ \sum_{k<n/4}\binom nk\le
+ 3^{n/4}\sum_{k=0}^n\binom nk3^{-k}
+ =\bigl(3^{1/4}\cdot4/3\bigr)^n .
+\]
+每个模式权重为 $(17/32)^n$。这一行对其中每个点的总贡献至多为
+\[
+ 2\bigl(3^{1/4}\cdot17/24\bigr)^n\le 2(17/18)^n,
+\]
+最后一步使用 $3<(4/3)^4$。对含 $v$ 的各行求和即得上界 $1/32=\varepsilon/2$。各行非空，因此所有禁形的支集均非空。
+\end{proof}
+\noindent\textbf{适用范围。} 本引理构造了约束族。是否存在同时避开这些约束的着色，仍需另行证明。形式化陈述见 \texttt{Proof.lean} 的 \texttt{main\_result}。
